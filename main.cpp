@@ -10,14 +10,14 @@ using namespace std;
 int main() {
   vector<map<string, string>> stringData;
   
-  stringData.push_back({{"string", "nastywerrk"}});
-  stringData.push_back({{"string", "abcd"}});
-  stringData.push_back({{"string", "abcef"}});
-  stringData.push_back({{"string", "agc"}});
-  stringData.push_back({{"string", "cde"}});
+  stringData.push_back({{"string", "abcde"},{"album", "something"}});  
+  stringData.push_back({{"string", "cdefg"},{"album", "something"}});  
+  stringData.push_back({{"string", "fghij"},{"album", "something"}});  
+  stringData.push_back({{"string", "ijklmn"},{"album", "something"}});  
+  stringData.push_back({{"string", "mnopqrstuv"},{"album", "something"}});  
 
   calculateEntireRatio calculateRatioObj;
-  calculateRatioObj.calculateAccuracy(stringData, "maswerk");
+  calculateRatioObj.calculateAccuracy(stringData, "abcde", "string");
 
   return 0;
 }

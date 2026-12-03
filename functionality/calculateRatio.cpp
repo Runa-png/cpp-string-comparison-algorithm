@@ -9,15 +9,25 @@
 
 using namespace std;
 
-void calculateEntireRatio::calculateAccuracy(vector<map<string, string>> stringVector, string expectedString) {
-  fullComparison(stringVector, expectedString);
+void calculateEntireRatio::calculateAccuracy(vector<map<string, string>> stringVector, string expectedString, string selectedKey) {
+  vector<responseData> songDataVector = fullComparison(stringVector, expectedString, selectedKey);
+
+  for (responseData response : songDataVector) {
+    cout << "Transformations: " << response.transformations << " Data: ";
+    for (auto& [key, value] : response.data) {
+      cout << "{" << key << " : " << value << "}" << " ";
+    }
+    cout << endl;
+  }
 }
 
-void calculateEntireRatio::fullComparison(vector<map<string, string>> request, string target) { // We are comparing the request to the target
+vector<responseData> calculateEntireRatio::fullComparison(vector<map<string, string>>& request, string target, string selectedKey) { // We are comparing the request to the target
+  vector<responseData> responseDataVector;
+
   for (map<string, string>& requestMap : request) {
     vector<char> requestVector;
     requestVector.push_back(' '); // The map requires an empty string at the start
-    for (char character : requestMap.at("string")) {
+    for (char character : requestMap.at(selectedKey)) {
       requestVector.push_back(character);
     }
 
@@ -34,14 +44,12 @@ void calculateEntireRatio::fullComparison(vector<map<string, string>> request, s
       dataMap.push_back({});
     }
 
-    cout << dataMap.size() << endl;
-
     size_t requestIndex;
     size_t targetIndex;
 
     // Plot the numbers 0 - length on the vector
-    for (size_t requestIndex=0 ; requestIndex<requestVector.size() ; requestIndex++) {
-      for (size_t targetIndex=0 ; targetIndex<targetVector.size() ; targetIndex++) {
+    for (requestIndex=0 ; requestIndex<requestVector.size() ; requestIndex++) {
+      for (targetIndex=0 ; targetIndex<targetVector.size() ; targetIndex++) {
         if (requestVector.at(requestIndex) == ' ' or targetVector.at(targetIndex) == ' ') {
           if (requestIndex > targetIndex) {
             dataMap.at(requestIndex).push_back(requestIndex);
@@ -57,11 +65,10 @@ void calculateEntireRatio::fullComparison(vector<map<string, string>> request, s
       }
     }
 
-    printMap(dataMap);    
-    //cout << dataMap.at(requestIndex).at(targetIndex) << endl;
-
-    //requestMap.at("transformations") = dataMap.at(requestIndex).at(targetIndex);
+    responseDataVector.push_back({dataMap.at(requestIndex-1).at(targetIndex-1), requestMap});
   }
+
+  return responseDataVector;
 }
 
 int calculateEntireRatio::calculateCell(int top, int left, int topLeft, char letter1, char letter2) {
